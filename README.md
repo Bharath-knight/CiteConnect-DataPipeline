@@ -31,6 +31,7 @@ Comprehensive documentation is available in the [`documentation/`](https://githu
 - **[User Research Analysis Report](https://github.com/DhikshaMathanagopal/CiteConnect/blob/main/documentation/User%20Research%20Analysis%20Report.md)** - User research findings and UX insights
 - **[Pipeline Testing Documentation](https://github.com/DhikshaMathanagopal/CiteConnect/blob/main/documentation/test_pipelineDoc.md)** - Detailed pipeline architecture and testing documentation
 - **[Preprocessing & Embedding](https://github.com/DhikshaMathanagopal/CiteConnect/blob/main/documentation/Embedding%20&%20Preprocessing.md)** - Detailed explanation of preprocessing and embedding technique
+- **[CI/CD Pipeline Documentation](https://github.com/DhikshaMathanagopal/CiteConnect/blob/main/documentation/CI_CD_Pipeline.md)** - Automated CI/CD setup, validation scripts, and deployment workflows
 
 ---
 ##  Overview
@@ -975,6 +976,49 @@ This project is licensed under the MIT License. See the LICENSE file for details
 ---
 
 
+##  CI/CD Pipeline
+
+The project includes automated CI/CD for continuous integration and deployment:
+
+### GitHub Actions Workflow
+
+**Location:** `.github/workflows/data-pipeline-ci.yml`
+
+**Automated Checks:**
+- ✅ Code quality (Black, isort, flake8)
+- ✅ Unit tests (164 tests)
+- ✅ Integration tests (12 tests)
+- ✅ Test coverage reporting
+- ✅ Airflow DAG validation
+- ✅ DVC configuration validation
+- ✅ Docker image building
+
+**Triggers:**
+- Push to `main` or `develop` branches
+- Pull requests
+- Manual workflow dispatch
+
+**Usage:**
+```bash
+# Run validation scripts locally
+python scripts/validate_dags.py
+python scripts/validate_dvc.py
+python scripts/validate_pipeline.py
+```
+
+See [CI/CD Pipeline Documentation](documentation/CI_CD_Pipeline.md) for detailed information.
+
+### Cloud Build (GCP Alternative)
+
+**Location:** `cloudbuild.yaml`
+
+For GCP-native CI/CD, use Cloud Build:
+```bash
+gcloud builds submit --config cloudbuild.yaml
+```
+
+---
+
 ##  Project Status
 
 **Current Phase**: Data Pipeline Development (Phase 1 Complete)
@@ -990,6 +1034,7 @@ This project is licensed under the MIT License. See the LICENSE file for details
 - ✅ 176 automated tests (85%+ coverage)
 - ✅ Email notifications
 - ✅ GCS cloud storage integration
+- ✅ **CI/CD pipeline with automated validation**
 
 **Planned** (Phase 2):
 - 🔄 Citation graph construction (Neo4j)
