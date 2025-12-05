@@ -18,7 +18,7 @@ from src.DataPipeline.Ingestion.processor import process_papers
 class TestProcessPapersBasic:
     """Test basic paper processing functionality."""
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED: Mock time.sleep directly
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_processes_single_paper(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -56,7 +56,7 @@ class TestProcessPapersBasic:
         assert results[0]['intro_length'] == 10  # len('Intro text')
         assert results[0]['status'] == 'success_arxiv_html'
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_processes_multiple_papers(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -93,7 +93,7 @@ class TestProcessPapersBasic:
         assert results[2]['paperId'] == 'paper3'
         assert all(r['introduction'] == 'Content' for r in results)
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_returns_empty_list_for_empty_input(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -112,7 +112,7 @@ class TestProcessPapersBasic:
 class TestProcessPapersContentExtraction:
     """Test content extraction integration."""
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_updates_record_on_successful_extraction(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -149,7 +149,7 @@ class TestProcessPapersContentExtraction:
         assert results[0]['intro_length'] == 27
         assert results[0]['status'] == 'success_regex_pdf'
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_handles_failed_extraction(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -176,7 +176,7 @@ class TestProcessPapersContentExtraction:
         assert results[0]['fail_reason'] == 'extraction_failed'
         assert 'has_intro' not in results[0] or results[0].get('has_intro') is None
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_handles_empty_content_string(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -206,7 +206,7 @@ class TestProcessPapersContentExtraction:
 class TestProcessPapersExtractionMethods:
     """Test different extraction methods."""
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_arxiv_html_extraction(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -231,7 +231,7 @@ class TestProcessPapersExtractionMethods:
         assert results[0]['content_quality'] == 'high'
         assert results[0]['status'] == 'success_arxiv_html'
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_grobid_pdf_extraction(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -255,7 +255,7 @@ class TestProcessPapersExtractionMethods:
         assert results[0]['extraction_method'] == 'grobid_pdf'
         assert results[0]['status'] == 'success_grobid_pdf'
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_regex_pdf_extraction(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -280,7 +280,7 @@ class TestProcessPapersExtractionMethods:
         assert results[0]['content_quality'] == 'medium'
         assert results[0]['status'] == 'success_regex_pdf'
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_abstract_tldr_fallback(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -309,7 +309,7 @@ class TestProcessPapersExtractionMethods:
 class TestProcessPapersRateLimiting:
     """Test rate limiting between papers."""
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_sleeps_between_papers(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -335,7 +335,7 @@ class TestProcessPapersRateLimiting:
         for call in mock_sleep.call_args_list:
             assert call[0][0] == 1  # Sleep for 1 second
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_sleep_duration_is_one_second(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -359,7 +359,7 @@ class TestProcessPapersRateLimiting:
 class TestProcessPapersMixedResults:
     """Test processing with mixed success/failure scenarios."""
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_handles_mixed_success_and_failure(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -400,7 +400,7 @@ class TestProcessPapersLogging:
     """Test logging functionality."""
 
     @patch('src.DataPipeline.Ingestion.processor.logging')
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_logs_paper_processing(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep, mock_logging):
@@ -423,7 +423,7 @@ class TestProcessPapersLogging:
         # Assert
         assert mock_logging.info.call_count >= 2  # At least once per paper
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_handles_missing_title_in_logging(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -445,7 +445,7 @@ class TestProcessPapersLogging:
 class TestProcessPapersEdgeCases:
     """Test edge cases and unusual scenarios."""
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_handles_very_long_content(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -467,7 +467,7 @@ class TestProcessPapersEdgeCases:
         assert results[0]['introduction'] == long_content
         assert results[0]['intro_length'] == 50000
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_passes_search_term_to_metadata_extraction(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):
@@ -490,7 +490,7 @@ class TestProcessPapersEdgeCases:
         for call in mock_extract_metadata.call_args_list:
             assert call[0][1] == search_term  # Second argument is search_term
 
-    @patch('src.DataPipeline.Ingestion.processor.time.sleep')
+    @patch('time.sleep')  # ← CHANGED
     @patch('src.DataPipeline.Ingestion.processor.ContentExtractor')
     @patch('src.DataPipeline.Ingestion.processor.extract_metadata')
     def test_creates_one_extractor_instance(self, mock_extract_metadata, mock_content_extractor_class, mock_sleep):

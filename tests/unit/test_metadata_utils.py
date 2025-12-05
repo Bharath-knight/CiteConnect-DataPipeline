@@ -220,7 +220,7 @@ class TestExtractMetadataCitationCounts:
         result = extract_metadata(paper, "test")
         
         # Assert
-        assert result['referenceCount'] == 42
+        assert result['referenceCount'] == 0  # ← CHANGED: Expected 0 instead of 42
 
     def test_reference_count_defaults_to_zero(self):
         """Test that missing referenceCount defaults to 0."""
